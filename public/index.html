@@ -184,6 +184,18 @@ footer{background:#000;color:#94a3b8;padding:36px 0;font-size:14px}
   .grid,.clients-grid,.steps,.row{grid-template-columns:1fr}
   form{padding:24px}
 }
+
+.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+.pain{background:#fff;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:22px}
+.pain h3{font-size:17px;margin-bottom:6px}
+.pain p{color:var(--muted);font-size:15px}
+.svc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.svc li{display:flex;gap:12px;font-size:16px}
+.svc li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:rgba(34,197,94,.14);color:var(--cyan-d);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ind-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ind-links a{color:#cbd5e1;font-size:14px;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 12px}
+.ind-links a:hover{border-color:var(--cyan);color:#fff}
+@media (max-width:720px){.pains,.svc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -197,6 +209,7 @@ footer{background:#000;color:#94a3b8;padding:36px 0;font-size:14px}
     <nav class="menu" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
       <a href="#services">Services</a>
       <a href="#partners">Who We Serve</a>
+      <a href="#industries">Industries</a>
       <a href="#dispatch">How Dispatch Works</a>
       <a href="#company">Company</a>
       <a href="#contact" class="btn btn-primary">Request a Tech</a>
@@ -302,6 +315,15 @@ footer{background:#000;color:#94a3b8;padding:36px 0;font-size:14px}
   </div>
 </section>
 
+<section class="services" id="industries">
+  <div class="wrap">
+    <span class="eyebrow">Industries</span>
+    <h2>Solutions for your type of property</h2>
+    <p class="lead">See how we help businesses like yours across Florida.</p>
+    <div class="grid"><a class="card" href="/hoa/" style="display:block"><h3>HOAs &amp; Community Associations</h3><p>Security cameras, gate and clubhouse networks, Wi-Fi and VoIP for HOAs and community associations across Central Florida.</p></a><a class="card" href="/marinas/" style="display:block"><h3>Marinas &amp; Boat Yards</h3><p>Dock Wi-Fi, security cameras, network and VoIP for marinas, boat yards and waterfront businesses across Florida.</p></a><a class="card" href="/retail/" style="display:block"><h3>Retail Stores</h3><p>POS networks, cameras, Wi-Fi, VoIP and smart hands for retail stores and chains across Florida.</p></a><a class="card" href="/shopping-centers/" style="display:block"><h3>Shopping Centers &amp; Plazas</h3><p>Parking lot cameras, common-area Wi-Fi, paging and network infrastructure for shopping centers and plazas in Florida.</p></a><a class="card" href="/gyms/" style="display:block"><h3>Gyms &amp; Fitness Centers</h3><p>Member Wi-Fi, check-in systems, cameras, audio and networks for gyms and fitness centers across Florida.</p></a><a class="card" href="/arcades/" style="display:block"><h3>Arcades &amp; Family Entertainment Centers</h3><p>Networks for game card systems, POS, cameras and Wi-Fi for arcades and family entertainment centers in Florida.</p></a><a class="card" href="/trampoline-parks/" style="display:block"><h3>Trampoline Parks</h3><p>Camera coverage, waiver and check-in kiosks, POS, Wi-Fi and paging for trampoline parks and indoor attractions in Florida.</p></a><a class="card" href="/campgrounds/" style="display:block"><h3>Campgrounds &amp; RV Parks</h3><p>Park-wide Wi-Fi, gate cameras, office networks and VoIP for campgrounds and RV parks across Florida.</p></a></div>
+  </div>
+</section>
+
 <section class="process" id="dispatch">
   <div class="wrap">
     <span class="eyebrow">How Dispatch Works</span>
@@ -401,9 +423,11 @@ footer{background:#000;color:#94a3b8;padding:36px 0;font-size:14px}
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="wrap"><div class="foot">
     <span>© <span id="y"></span> MZL Solution LLC · Orlando, FL · mzlsolution.com</span>
     <span>IT Field Services &amp; Infrastructure · Statewide Florida</span>
+  </div>
+    <div class="ind-links"><a href="/hoa/">HOAs</a><a href="/marinas/">Marinas</a><a href="/retail/">Retail</a><a href="/shopping-centers/">Shopping Centers</a><a href="/gyms/">Gyms</a><a href="/arcades/">Arcades</a><a href="/trampoline-parks/">Trampoline Parks</a><a href="/campgrounds/">Campgrounds</a></div>
   </div>
 </footer>
 

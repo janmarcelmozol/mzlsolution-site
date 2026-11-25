@@ -51,6 +51,7 @@ $service = oneLine(field('service', 80));
 $city    = oneLine(field('city', 120));
 $date    = oneLine(field('date', 20));
 $message = field('message', 5000);
+$segment = oneLine(field('segment', 80));
 
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'Please enter your name and a valid email address.', $wantsJson);
@@ -64,6 +65,7 @@ $body .= "Name:           $name\n";
 $body .= "Company:        " . ($company ?: '-') . "\n";
 $body .= "Email:          $email\n";
 $body .= "Phone:          " . ($phone ?: '-') . "\n";
+$body .= "Industry:       " . ($segment ?: '-') . "\n";
 $body .= "Request type:   " . ($type ?: '-') . "\n";
 $body .= "Service:        " . ($service ?: '-') . "\n";
 $body .= "Site city:      " . ($city ?: '-') . "\n";
@@ -83,6 +85,45 @@ $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 $sent = mail($TO, $encodedSubject, $body, $headers, '-f' . $FROM);
 
 if ($sent) {
+    // 1) Welcome email to the visitor (best effort).
+    $first = trim(explode(' ', $name)[0]);
+    $wSubject = 'We received your request - MZL Solution';
+    $wBody  = "Hi $first,\n\n";
+    $wBody .= "Thank you for contacting MZL Solution. We received your request" . ($service ? " about $service" : '') . " and a member of our team will get back to you, usually within the same business day.\n\n";
+    $wBody .= "What happens next:\n";
+    $wBody .= "1. We review your request and may call you to understand the details.\n";
+    $wBody .= "2. We schedule a visit or a free assessment when needed.\n";
+    $wBody .= "3. You receive a clear written quote before any work starts.\n\n";
+    $wBody .= "If it's urgent, call us at (645) 999-1556 or simply reply to this email.\n\n";
+    $wBody .= "Best regards,\nJan Mozol\nMZL Solution LLC\nIT Field Services & Infrastructure - Florida\n(645) 999-1556 | mzl@mzlsolution.com | mzlsolution.com\n";
+    $wHeaders  = "From: MZL Solution <$FROM>\r\n";
+    $wHeaders .= "Reply-To: MZL Solution <$TO>\r\n";
+    $wHeaders .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+    @mail($email, '=?UTF-8?B?' . base64_encode($wSubject) . '?=', $wBody, $wHeaders, '-f' . $FROM);
+
+    // 2) Telegram alert (best effort). Config outside public_html:
+    //    /home1/janmar94/mzl-alerts-config.php  ->  <?php return ['telegram_bot_token' => '...', 'telegram_chat_id' => '...'];
+    $alertsCfg = '/home1/janmar94/mzl-alerts-config.php';
+    if (is_file($alertsCfg) && function_exists('curl_init')) {
+        $a = include $alertsCfg;
+        if (is_array($a) && !empty($a['telegram_bot_token']) && !empty($a['telegram_chat_id'])) {
+            $tg  = "🔔 New lead - mzlsolution.com\n\n";
+            $tg .= "👤 $name" . ($company ? " ($company)" : '') . "\n";
+            $tg .= "✉️ $email\n";
+            if ($phone)   { $tg .= "📞 $phone\n"; }
+            if ($segment) { $tg .= "🏢 $segment\n"; }
+            $tg .= "🛠 " . ($service ?: '-') . " | " . ($type ?: '-') . "\n";
+            if ($city)    { $tg .= "📍 $city\n"; }
+            if ($date)    { $tg .= "📅 $date\n"; }
+            if ($message) { $tg .= "\n" . mb_substr($message, 0, 800) . "\n"; }
+            $ch = curl_init('https://api.telegram.org/bot' . $a['telegram_bot_token'] . '/sendMessage');
+            curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8,
+                CURLOPT_POSTFIELDS => ['chat_id' => $a['telegram_chat_id'], 'text' => $tg, 'disable_web_page_preview' => 'true']]);
+            @curl_exec($ch);
+            curl_close($ch);
+        }
+    }
+
     respond(true, 'Thank you! Your request was sent. We will get back to you shortly.', $wantsJson);
 }
 respond(false, 'Sorry, something went wrong. Please email us at mzl@mzlsolution.com or call (645) 999-1556.', $wantsJson);
