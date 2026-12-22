@@ -94,8 +94,8 @@ if ($sent) {
     $wBody .= "1. We review your request and may call you to understand the details.\n";
     $wBody .= "2. We schedule a visit or a free assessment when needed.\n";
     $wBody .= "3. You receive a clear written quote before any work starts.\n\n";
-    $wBody .= "If it's urgent, call us at (645) 999-1556 or simply reply to this email.\n\n";
-    $wBody .= "Best regards,\nJan Mozol\nMZL Solution LLC\nIT Field Services & Infrastructure - Florida\n(645) 999-1556 | mzl@mzlsolution.com | mzlsolution.com\n";
+    $wBody .= "If it's urgent, call us at (321) 396-9009 or simply reply to this email.\n\n";
+    $wBody .= "Best regards,\nJan Mozol\nMZL Solution LLC\nIT Field Services & Infrastructure - Florida\n(321) 396-9009 | mzl@mzlsolution.com | mzlsolution.com\n";
     $wHeaders  = "From: MZL Solution <$FROM>\r\n";
     $wHeaders .= "Reply-To: MZL Solution <$TO>\r\n";
     $wHeaders .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
@@ -126,4 +126,4 @@ if ($sent) {
 
     respond(true, 'Thank you! Your request was sent. We will get back to you shortly.', $wantsJson);
 }
-respond(false, 'Sorry, something went wrong. Please email us at mzl@mzlsolution.com or call (645) 999-1556.', $wantsJson);
+respond(false, 'Sorry, something went wrong. Please email us at mzl@mzlsolution.com or call (321) 396-9009.', $wantsJson);
