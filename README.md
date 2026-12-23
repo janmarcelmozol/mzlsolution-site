@@ -5,7 +5,7 @@ Website for **mzlsolution.com** (IT Field Services & Infrastructure, Florida), h
 ## Structure
 - `public/` — files served at mzlsolution.com (copied to `public_html`).
   - `index.html` — the site.
-  - `send.php` — contact form handler, emails requests to mzl@mzlsolution.com.
+  - `contact-request.php` — contact form handler, emails requests to mzl@mzlsolution.com.
   - `chat.php` — AI chat assistant backend (Claude API).
   - `thanks.html` — page shown after the form is sent.
 - `server/` — PHP dependencies (Anthropic SDK). Stays outside `public_html`.
